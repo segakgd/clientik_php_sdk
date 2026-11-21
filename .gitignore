@@ -3,3 +3,4 @@
 /.phpunit.cache/
 /examples/booking-app/var/
 /.phpunit.result.cache
+.idea
