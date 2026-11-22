@@ -25,7 +25,7 @@ final class Branch
             name: (string) $data['name'],
             address: isset($data['address'])
                 ? (string) $data['address']
-                : null
+                : null,
         );
     }
 
@@ -37,7 +37,7 @@ final class Branch
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'address' => $this->address
+            'address' => $this->address,
         ];
     }
 }
