@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Clientik\Sdk\Model;
 
+use Exception;
+
 final class AppointmentPage
 {
     /**
@@ -16,6 +18,8 @@ final class AppointmentPage
 
     /**
      * @param array<string, mixed> $data
+     *
+     * @throws Exception
      */
     public static function fromArray(array $data): self
     {

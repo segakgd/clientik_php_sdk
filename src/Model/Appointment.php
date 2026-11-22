@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Clientik\Sdk\Model;
 
 use DateTimeImmutable;
+use Exception;
 
 /**
  * Запись, созданная вашим приложением.
@@ -35,6 +36,8 @@ final class Appointment
 
     /**
      * @param array<string, mixed> $data
+     *
+     * @throws Exception
      */
     public static function fromArray(array $data): self
     {
