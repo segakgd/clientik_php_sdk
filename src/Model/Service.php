@@ -7,14 +7,14 @@ namespace Clientik\Sdk\Model;
 /**
  * Услуга, доступная для онлайн-записи.
  */
-final class Service
+final readonly class Service
 {
     public function __construct(
-        public readonly int $id,
-        public readonly string $title,
-        public readonly ?string $description,
-        public readonly ?int $durationMinutes,
-        public readonly ?float $price,
+        public int $id,
+        public string $title,
+        public ?string $description,
+        public ?int $durationMinutes,
+        public ?float $price,
     ) {}
 
     /**

@@ -5,7 +5,7 @@
     "license": "MIT",
     "keywords": ["clientik", "клиентик", "crm", "booking", "oauth2", "sdk"],
     "require": {
-        "php": ">=8.1",
+        "php": ">=8.2",
         "ext-json": "*",
         "php-http/discovery": "^1.19",
         "psr/clock": "^1.0",

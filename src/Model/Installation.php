@@ -10,21 +10,21 @@ use Exception;
 /**
  * Подключение, к которому относится токен: приложение, компания и действующие права.
  */
-final class Installation
+final readonly class Installation
 {
     /**
      * @param string[] $scopes
      */
     public function __construct(
-        public readonly int $id,
-        public readonly int $appId,
-        public readonly string $appName,
-        public readonly int $companyId,
-        public readonly string $companyName,
-        public readonly string $companyTimeZone,
-        public readonly array $scopes,
-        public readonly bool $isTest,
-        public readonly ?DateTimeImmutable $installedAt,
+        public int $id,
+        public int $appId,
+        public string $appName,
+        public int $companyId,
+        public string $companyName,
+        public string $companyTimeZone,
+        public array $scopes,
+        public bool $isTest,
+        public ?DateTimeImmutable $installedAt,
     ) {}
 
     public function hasScope(string $scope): bool

@@ -6,14 +6,14 @@ namespace Clientik\Sdk\Model;
 
 use Exception;
 
-final class AppointmentPage
+final readonly class AppointmentPage
 {
     /**
      * @param Appointment[] $items
      */
     public function __construct(
-        public readonly array $items,
-        public readonly Paginate $paginate,
+        public array $items,
+        public Paginate $paginate,
     ) {}
 
     /**

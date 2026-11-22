@@ -13,20 +13,20 @@ use Exception;
  * `$status` — null, если API вернул статус, которого эта версия SDK не знает (в v1 новые значения перечислений
  * не считаются ломающим изменением); исходное значение — в `$rawStatus`.
  */
-final class Appointment
+final readonly class Appointment
 {
     public function __construct(
-        public readonly int $id,
-        public readonly ?AppointmentStatus $status,
-        public readonly string $rawStatus,
-        public readonly ?DateTimeImmutable $scheduledAt,
-        public readonly ?DateTimeImmutable $scheduledEndAt,
-        public readonly ?int $serviceId,
-        public readonly ?string $serviceTitle,
-        public readonly ?int $employeeId,
-        public readonly ?string $employeeName,
-        public readonly ?DateTimeImmutable $updatedAt,
-        public readonly ?DateTimeImmutable $createdAt,
+        public int $id,
+        public ?AppointmentStatus $status,
+        public string $rawStatus,
+        public ?DateTimeImmutable $scheduledAt,
+        public ?DateTimeImmutable $scheduledEndAt,
+        public ?int $serviceId,
+        public ?string $serviceTitle,
+        public ?int $employeeId,
+        public ?string $employeeName,
+        public ?DateTimeImmutable $updatedAt,
+        public ?DateTimeImmutable $createdAt,
     ) {}
 
     public function isCancelled(): bool

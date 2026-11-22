@@ -7,11 +7,11 @@ namespace Clientik\Sdk\Model;
 /**
  * Мастер, которого клиент может выбрать для услуги.
  */
-final class Employee
+final readonly class Employee
 {
     public function __construct(
-        public readonly int $id,
-        public readonly string $name,
+        public int $id,
+        public string $name,
     ) {}
 
     /**

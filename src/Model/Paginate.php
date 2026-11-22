@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Clientik\Sdk\Model;
 
-final class Paginate
+final readonly class Paginate
 {
     public function __construct(
-        public readonly int $currentPage,
-        public readonly int $lastPage,
-        public readonly ?int $nextPage,
-        public readonly ?int $prevPage,
-        public readonly int $totalItems,
-        public readonly int $totalPages,
+        public int $currentPage,
+        public int $lastPage,
+        public ?int $nextPage,
+        public ?int $prevPage,
+        public int $totalItems,
+        public int $totalPages,
     ) {}
 
     /**

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace Clientik\Sdk\Model;
 
-final class Company
+final readonly class Company
 {
     /**
      * @param string $timeZone часовой пояс компании (IANA) — в нём даты из bookingDates()
      */
     public function __construct(
-        public readonly int $id,
-        public readonly string $name,
-        public readonly string $timeZone,
-        public readonly ?string $address,
+        public int $id,
+        public string $name,
+        public string $timeZone,
+        public ?string $address,
     ) {}
 
     /**

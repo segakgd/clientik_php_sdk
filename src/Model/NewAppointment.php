@@ -11,9 +11,9 @@ use Exception;
 /**
  * Новая запись клиента.
  */
-final class NewAppointment
+final readonly class NewAppointment
 {
-    public readonly DateTimeImmutable $scheduledAt;
+    public DateTimeImmutable $scheduledAt;
 
     /**
      * @param DateTimeInterface|string $scheduledAt время из bookingSlots() — объект или строка ISO 8601
@@ -22,12 +22,12 @@ final class NewAppointment
      * @throws Exception
      */
     public function __construct(
-        public readonly int $serviceId,
+        public int $serviceId,
         DateTimeInterface|string $scheduledAt,
-        public readonly string $clientName,
-        public readonly string $clientPhone,
-        public readonly ?string $comment = null,
-        public readonly ?int $employeeId = null,
+        public string $clientName,
+        public string $clientPhone,
+        public ?string $comment = null,
+        public ?int $employeeId = null,
     ) {
         $this->scheduledAt = is_string($scheduledAt)
             ? new DateTimeImmutable($scheduledAt)

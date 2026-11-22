@@ -7,12 +7,12 @@ namespace Clientik\Sdk\Model;
 /**
  * Филиал (объект) компании.
  */
-final class Branch
+final readonly class Branch
 {
     public function __construct(
-        public readonly int $id,
-        public readonly string $name,
-        public readonly ?string $address,
+        public int $id,
+        public string $name,
+        public ?string $address,
     ) {}
 
     /**
