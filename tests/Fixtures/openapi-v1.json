@@ -1,0 +1,952 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Clientik Public API",
+        "description": "\u041f\u0443\u0431\u043b\u0438\u0447\u043d\u043e\u0435 API \u041a\u043b\u0438\u0435\u043d\u0442\u0438\u043a\u0430 (Clientik) \u0434\u043b\u044f \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439 \u043c\u0430\u0440\u043a\u0435\u0442\u043f\u043b\u0435\u0439\u0441\u0430. \u0414\u043e\u0441\u0442\u0443\u043f \u2014 OAuth 2.0\nAuthorization Code + PKCE (S256, \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u0435\u043d); \u0441\u0443\u0431\u044a\u0435\u043a\u0442 \u0442\u043e\u043a\u0435\u043d\u0430 \u2014 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f\n\u043a \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438. \u0414\u0430\u0442\u044b \u0438 \u0432\u0440\u0435\u043c\u044f \u2014 ISO 8601 UTC. \u041e\u0448\u0438\u0431\u043a\u0438 \u2014 {\"message\", \"key\"}. \u041b\u0438\u043c\u0438\u0442 \u2014\n600 \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432 \u0432 \u043c\u0438\u043d\u0443\u0442\u0443 \u043d\u0430 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 (429 + Retry-After, \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u0438 X-RateLimit-*).\n\u0412 v1 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u044e\u0449\u0438\u0435; \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u0435 \u0438 \u043f\u0435\u0440\u0435\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u2014 \u0432 v2.\n",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/cl/api/v1/appointments/{appointmentId}/cancel": {
+            "post": {
+                "tags": [
+                    "Appointments"
+                ],
+                "operationId": "post_apps_v1_appointment_cancel",
+                "parameters": [
+                    {
+                        "name": "appointmentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CancelAppAppointmentRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "\u0417\u0430\u043f\u0438\u0441\u044c \u043e\u0442\u043c\u0435\u043d\u0435\u043d\u0430 (\u043f\u0440\u0430\u0432\u043e appointments.write). \u041f\u043e\u0432\u0442\u043e\u0440\u043d\u0430\u044f \u043e\u0442\u043c\u0435\u043d\u0430 \u2014 \u0442\u043e\u0442 \u0436\u0435 \u043e\u0442\u0432\u0435\u0442, \u0431\u0435\u0437 \u043e\u0448\u0438\u0431\u043a\u0438",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AppAppointmentResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "appointment_not_cancellable \u2014 \u0432\u0438\u0437\u0438\u0442 \u0443\u0436\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u043b\u0441\u044f \u0438\u043b\u0438 \u043d\u0435\u044f\u0432\u043a\u0430"
+                    },
+                    "404": {
+                        "description": "appointment_not_found"
+                    }
+                }
+            }
+        },
+        "/cl/api/v1/appointments": {
+            "get": {
+                "tags": [
+                    "Appointments"
+                ],
+                "operationId": "get_apps_v1_appointment_list",
+                "parameters": [
+                    {
+                        "name": "updatedSince",
+                        "in": "query",
+                        "description": "ISO 8601: \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u043e\u0437\u0434\u0430\u043d\u043d\u044b\u0435 \u0438\u043b\u0438 \u0438\u0437\u043c\u0435\u043d\u0451\u043d\u043d\u044b\u0435 \u0441 \u044d\u0442\u043e\u0433\u043e \u043c\u043e\u043c\u0435\u043d\u0442\u0430 \u2014 \u0434\u043b\u044f \u043e\u043f\u0440\u043e\u0441\u0430 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "\u0414\u043e 100",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\u0421\u0432\u043e\u0438 \u0437\u0430\u043f\u0438\u0441\u0438 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u0432 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438, \u043f\u043e id (\u043f\u0440\u0430\u0432\u043e appointments.read)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "items": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/AppAppointmentResponse"
+                                            }
+                                        },
+                                        "paginate": {
+                                            "$ref": "#/components/schemas/PaginateMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "insufficient_scope"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Appointments"
+                ],
+                "operationId": "post_apps_v1_appointment_create",
+                "parameters": [
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "description": "\u0414\u043e 64 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432. \u041f\u043e\u0432\u0442\u043e\u0440 \u0441 \u0442\u0435\u043c \u0436\u0435 \u043a\u043b\u044e\u0447\u043e\u043c \u0438 \u0442\u0435\u043b\u043e\u043c \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 24 \u0447\u0430\u0441\u043e\u0432 \u0432\u0435\u0440\u043d\u0451\u0442 \u0442\u043e\u0442 \u0436\u0435 \u043e\u0442\u0432\u0435\u0442, \u043d\u0435 \u0441\u043e\u0437\u0434\u0430\u0432\u0430\u044f \u0432\u0442\u043e\u0440\u0443\u044e \u0437\u0430\u043f\u0438\u0441\u044c; \u0442\u043e\u0442 \u0436\u0435 \u043a\u043b\u044e\u0447 \u0441 \u0434\u0440\u0443\u0433\u0438\u043c \u0442\u0435\u043b\u043e\u043c \u2014 422 idempotency_key_reused",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 64
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateAppAppointmentRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "\u0417\u0430\u043f\u0438\u0441\u044c \u0441\u043e\u0437\u0434\u0430\u043d\u0430 (\u043f\u0440\u0430\u0432\u043e appointments.write)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AppAppointmentResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "\u0412\u0440\u0435\u043c\u044f \u0437\u0430\u043d\u044f\u0442\u043e, \u0443\u0441\u043b\u0443\u0433\u0430/\u043c\u0430\u0441\u0442\u0435\u0440 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b, \u043d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0438 \u0442.\u043f. \u2014 key"
+                    },
+                    "403": {
+                        "description": "insufficient_scope"
+                    },
+                    "409": {
+                        "description": "idempotency_key_in_progress \u2014 \u0437\u0430\u043f\u0440\u043e\u0441 \u0441 \u044d\u0442\u0438\u043c \u043a\u043b\u044e\u0447\u043e\u043c \u0435\u0449\u0451 \u0432\u044b\u043f\u043e\u043b\u043d\u044f\u0435\u0442\u0441\u044f"
+                    },
+                    "422": {
+                        "description": "\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0435 \u043f\u043e\u043b\u044f / idempotency_key_reused"
+                    }
+                }
+            }
+        },
+        "/cl/api/v1/appointments/{appointmentId}": {
+            "get": {
+                "tags": [
+                    "Appointments"
+                ],
+                "operationId": "get_apps_v1_appointment_get",
+                "parameters": [
+                    {
+                        "name": "appointmentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\u0421\u0432\u043e\u044f \u0437\u0430\u043f\u0438\u0441\u044c (\u043f\u0440\u0430\u0432\u043e appointments.read)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AppAppointmentResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "appointment_not_found \u2014 \u043d\u0435\u0442 \u0438\u043b\u0438 \u0441\u043e\u0437\u0434\u0430\u043d\u0430 \u043d\u0435 \u044d\u0442\u0438\u043c \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435\u043c"
+                    }
+                }
+            }
+        },
+        "/cl/api/v1/company": {
+            "get": {
+                "tags": [
+                    "Company"
+                ],
+                "operationId": "get_apps_v1_company",
+                "responses": {
+                    "200": {
+                        "description": "\u041a\u043e\u043c\u043f\u0430\u043d\u0438\u044f \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f (\u043f\u0440\u0430\u0432\u043e company.read)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AppCompanyResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "insufficient_scope"
+                    }
+                }
+            }
+        },
+        "/cl/api/v1/installation": {
+            "get": {
+                "tags": [
+                    "Installation"
+                ],
+                "operationId": "get_apps_v1_installation",
+                "responses": {
+                    "200": {
+                        "description": "\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435, \u043a \u043a\u043e\u0442\u043e\u0440\u043e\u043c\u0443 \u043e\u0442\u043d\u043e\u0441\u0438\u0442\u0441\u044f \u0442\u043e\u043a\u0435\u043d: \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u044f \u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u044e\u0449\u0438\u0435 \u043f\u0440\u0430\u0432\u0430",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AppInstallationInfoResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "invalid_token / installation_revoked / app_blocked / app_unavailable"
+                    }
+                }
+            }
+        },
+        "/cl/api/v1/booking/dates": {
+            "get": {
+                "tags": [
+                    "Booking"
+                ],
+                "operationId": "get_apps_v1_booking_dates",
+                "parameters": [
+                    {
+                        "name": "serviceId",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "employeeId",
+                        "in": "query",
+                        "description": "\u041c\u0430\u0441\u0442\u0435\u0440 \u0438\u0437 /employees",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "title": "Y-m-d \u0432 \u0447\u0430\u0441\u043e\u0432\u043e\u043c \u043f\u043e\u044f\u0441\u0435 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438 \u2014 \u0434\u043b\u044f /booking/slots.",
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\u0414\u043d\u0438 \u0441\u043e \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u043c \u0432\u0440\u0435\u043c\u0435\u043d\u0435\u043c, Y-m-d \u0432 \u0447\u0430\u0441\u043e\u0432\u043e\u043c \u043f\u043e\u044f\u0441\u0435 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438 (\u043f\u0440\u0430\u0432\u043e appointments.read)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "\u0423\u0441\u043b\u0443\u0433\u0430 \u0438\u043b\u0438 \u043c\u0430\u0441\u0442\u0435\u0440 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b \u0434\u043b\u044f \u0437\u0430\u043f\u0438\u0441\u0438"
+                    },
+                    "403": {
+                        "description": "insufficient_scope"
+                    }
+                }
+            }
+        },
+        "/cl/api/v1/booking/slots": {
+            "get": {
+                "tags": [
+                    "Booking"
+                ],
+                "operationId": "get_apps_v1_booking_slots",
+                "parameters": [
+                    {
+                        "name": "serviceId",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "description": "Y-m-d \u0438\u0437 /booking/dates",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "employeeId",
+                        "in": "query",
+                        "description": "\u041c\u0430\u0441\u0442\u0435\u0440 \u0438\u0437 /employees",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\u0421\u0432\u043e\u0431\u043e\u0434\u043d\u043e\u0435 \u0432\u0440\u0435\u043c\u044f \u043d\u0430\u0447\u0430\u043b\u0430 \u0437\u0430\u043f\u0438\u0441\u0438, ISO 8601 UTC (\u043f\u0440\u0430\u0432\u043e appointments.read)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "\u041d\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u0434\u0430\u0442\u0430, \u0443\u0441\u043b\u0443\u0433\u0430 \u0438\u043b\u0438 \u043c\u0430\u0441\u0442\u0435\u0440 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b"
+                    },
+                    "403": {
+                        "description": "insufficient_scope"
+                    }
+                }
+            }
+        },
+        "/cl/api/v1/branches": {
+            "get": {
+                "tags": [
+                    "Company"
+                ],
+                "operationId": "get_apps_v1_branches",
+                "responses": {
+                    "200": {
+                        "description": "\u0424\u0438\u043b\u0438\u0430\u043b\u044b (\u043e\u0431\u044a\u0435\u043a\u0442\u044b) \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438 (\u043f\u0440\u0430\u0432\u043e company.read)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AppBranchResponse"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "insufficient_scope"
+                    }
+                }
+            }
+        },
+        "/cl/api/v1/employees": {
+            "get": {
+                "tags": [
+                    "Company"
+                ],
+                "operationId": "get_apps_v1_employees",
+                "parameters": [
+                    {
+                        "name": "serviceId",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "employeeId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null,
+                            "minimum": 0,
+                            "exclusiveMinimum": true
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "title": "Y-m-d \u0432 \u0447\u0430\u0441\u043e\u0432\u043e\u043c \u043f\u043e\u044f\u0441\u0435 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438 \u2014 \u0434\u043b\u044f /booking/slots.",
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\u041c\u0430\u0441\u0442\u0435\u0440\u0430, \u043a\u043e\u0442\u043e\u0440\u044b\u0445 \u043c\u043e\u0436\u043d\u043e \u0432\u044b\u0431\u0440\u0430\u0442\u044c \u0434\u043b\u044f \u0443\u0441\u043b\u0443\u0433\u0438 (\u043f\u0440\u0430\u0432\u043e company.read)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AppEmployeeResponse"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "\u0423\u0441\u043b\u0443\u0433\u0430 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u0434\u043b\u044f \u0437\u0430\u043f\u0438\u0441\u0438"
+                    },
+                    "403": {
+                        "description": "insufficient_scope"
+                    }
+                }
+            }
+        },
+        "/cl/api/v1/services": {
+            "get": {
+                "tags": [
+                    "Company"
+                ],
+                "operationId": "get_apps_v1_services",
+                "responses": {
+                    "200": {
+                        "description": "\u0423\u0441\u043b\u0443\u0433\u0438, \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0435 \u0434\u043b\u044f \u043e\u043d\u043b\u0430\u0439\u043d-\u0437\u0430\u043f\u0438\u0441\u0438 (\u043f\u0440\u0430\u0432\u043e company.read)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AppServiceResponse"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "insufficient_scope"
+                    }
+                }
+            }
+        },
+        "/cl/api/oauth/revoke": {
+            "post": {
+                "tags": [
+                    "OAuth"
+                ],
+                "operationId": "post_marketplace_oauth_revoke",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "token",
+                                    "client_id",
+                                    "client_secret"
+                                ],
+                                "properties": {
+                                    "token": {
+                                        "type": "string"
+                                    },
+                                    "client_id": {
+                                        "type": "string"
+                                    },
+                                    "client_secret": {
+                                        "type": "string"
+                                    },
+                                    "token_type_hint": {
+                                        "type": "string",
+                                        "enum": [
+                                            "access_token",
+                                            "refresh_token"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "\u0422\u043e\u043a\u0435\u043d \u043e\u0442\u043e\u0437\u0432\u0430\u043d (\u0438\u043b\u0438 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d \u2014 \u043e\u0442\u0432\u0435\u0442 \u0442\u043e\u0442 \u0436\u0435, RFC 7009)"
+                    },
+                    "401": {
+                        "description": "invalid_client"
+                    }
+                },
+                "security": []
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "PaginateMeta": {
+                "properties": {
+                    "currentPage": {
+                        "type": "integer"
+                    },
+                    "lastPage": {
+                        "type": "integer"
+                    },
+                    "nextPage": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "prevPage": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "totalItems": {
+                        "type": "integer"
+                    },
+                    "totalPages": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "CancelAppAppointmentRequest": {
+                "properties": {
+                    "reason": {
+                        "title": "\u041f\u0440\u0438\u0447\u0438\u043d\u0430 \u2014 \u0432\u0438\u0434\u043d\u0430 \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a\u0430\u043c \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438 \u0432 \u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0435 \u0437\u0430\u043f\u0438\u0441\u0438.",
+                        "type": "string",
+                        "nullable": true,
+                        "default": null,
+                        "maxLength": 1000
+                    }
+                },
+                "type": "object"
+            },
+            "CreateAppAppointmentRequest": {
+                "properties": {
+                    "serviceId": {
+                        "type": "integer",
+                        "default": 0,
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "scheduledAt": {
+                        "title": "ISO 8601 \u0441 \u043f\u043e\u044f\u0441\u043e\u043c \u2014 \u0440\u043e\u0432\u043d\u043e \u0441\u0442\u0440\u043e\u043a\u0430 \u0438\u0437 /booking/slots (UTC, \u00abZ\u00bb).",
+                        "type": "string",
+                        "pattern": ".*(^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$).*",
+                        "default": ""
+                    },
+                    "clientName": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 255
+                    },
+                    "clientPhone": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 32
+                    },
+                    "comment": {
+                        "type": "string",
+                        "nullable": true,
+                        "default": null,
+                        "maxLength": 1000
+                    },
+                    "employeeId": {
+                        "title": "\u041c\u0430\u0441\u0442\u0435\u0440 \u0438\u0437 /employees; \u043d\u0435 \u043f\u0435\u0440\u0435\u0434\u0430\u043d \u2014 \u043f\u043e \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u043c \u043e\u043d\u043b\u0430\u0439\u043d-\u0437\u0430\u043f\u0438\u0441\u0438 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438.",
+                        "type": "integer",
+                        "nullable": true,
+                        "default": null,
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    }
+                },
+                "type": "object"
+            },
+            "ListAppAppointmentsRequest": {
+                "properties": {
+                    "updatedSince": {
+                        "title": "ISO 8601: \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u043e\u0437\u0434\u0430\u043d\u043d\u044b\u0435 \u0438\u043b\u0438 \u0438\u0437\u043c\u0435\u043d\u0451\u043d\u043d\u044b\u0435 \u0441 \u044d\u0442\u043e\u0433\u043e \u043c\u043e\u043c\u0435\u043d\u0442\u0430.",
+                        "type": "string",
+                        "pattern": ".*(^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$).*",
+                        "nullable": true,
+                        "default": null
+                    },
+                    "page": {
+                        "oneOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "object",
+                                "nullable": true,
+                                "enum": [
+                                    null
+                                ]
+                            }
+                        ],
+                        "default": null
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "nullable": true,
+                        "default": null,
+                        "maximum": 100,
+                        "minimum": 1
+                    }
+                },
+                "type": "object"
+            },
+            "AppBookingRequest": {
+                "properties": {
+                    "serviceId": {
+                        "type": "integer",
+                        "default": 0,
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "employeeId": {
+                        "type": "integer",
+                        "nullable": true,
+                        "default": null,
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "date": {
+                        "title": "Y-m-d \u0432 \u0447\u0430\u0441\u043e\u0432\u043e\u043c \u043f\u043e\u044f\u0441\u0435 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438 \u2014 \u0434\u043b\u044f /booking/slots.",
+                        "type": "string",
+                        "nullable": true,
+                        "default": null
+                    }
+                },
+                "type": "object"
+            },
+            "OAuthRevokeRequest": {
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "default": ""
+                    },
+                    "client_id": {
+                        "type": "string",
+                        "default": ""
+                    },
+                    "client_secret": {
+                        "type": "string",
+                        "default": ""
+                    },
+                    "token_type_hint": {
+                        "title": "access_token \u0438\u043b\u0438 refresh_token \u2014 \u043f\u043e\u0434\u0441\u043a\u0430\u0437\u043a\u0430, \u0442\u0438\u043f \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u044f\u0435\u0442\u0441\u044f \u043f\u043e \u0441\u0430\u043c\u043e\u043c\u0443 \u0442\u043e\u043a\u0435\u043d\u0443.",
+                        "type": "string",
+                        "nullable": true,
+                        "default": null
+                    }
+                },
+                "type": "object"
+            },
+            "AppAppointmentResponse": {
+                "required": [
+                    "id",
+                    "status"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "planned",
+                            "confirmation_pending",
+                            "done",
+                            "cancelled",
+                            "no_show"
+                        ]
+                    },
+                    "scheduledAt": {
+                        "description": "ISO 8601 UTC",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "scheduledEndAt": {
+                        "description": "ISO 8601 UTC",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "service": {
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "nullable": true
+                            },
+                            "title": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object",
+                        "nullable": true
+                    },
+                    "employee": {
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "nullable": true
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object",
+                        "nullable": true
+                    },
+                    "updatedAt": {
+                        "description": "\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0438\u043b\u0438 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435, ISO 8601 UTC \u2014 \u0434\u043b\u044f \u043e\u043f\u0440\u043e\u0441\u0430 \u0447\u0435\u0440\u0435\u0437 updatedSince",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "createdAt": {
+                        "description": "ISO 8601 UTC",
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AppCompanyResponse": {
+                "required": [
+                    "id",
+                    "name",
+                    "timeZone"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "timeZone": {
+                        "description": "\u0427\u0430\u0441\u043e\u0432\u043e\u0439 \u043f\u043e\u044f\u0441 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438 (IANA) \u2014 \u0432 \u043d\u0451\u043c \u0434\u0430\u0442\u044b /booking/dates",
+                        "type": "string"
+                    },
+                    "address": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AppInstallationInfoResponse": {
+                "required": [
+                    "id",
+                    "app",
+                    "company",
+                    "scopes",
+                    "isTest"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "app": {
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "company": {
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "timeZone": {
+                                "description": "\u0427\u0430\u0441\u043e\u0432\u043e\u0439 \u043f\u043e\u044f\u0441 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438 (IANA)",
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "scopes": {
+                        "description": "\u0414\u0435\u0439\u0441\u0442\u0432\u0443\u044e\u0449\u0438\u0435 \u043f\u0440\u0430\u0432\u0430 \u0442\u043e\u043a\u0435\u043d\u0430",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "isTest": {
+                        "description": "\u0422\u0435\u0441\u0442\u043e\u0432\u043e\u0435 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 (\u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0435\u0449\u0451 \u043d\u0435 \u043e\u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u043d\u043e)",
+                        "type": "boolean"
+                    },
+                    "installedAt": {
+                        "description": "\u041a\u043e\u0433\u0434\u0430 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u043e, ISO 8601 UTC",
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AppBranchResponse": {
+                "required": [
+                    "id",
+                    "name"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "address": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AppEmployeeResponse": {
+                "required": [
+                    "id",
+                    "name"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AppServiceResponse": {
+                "required": [
+                    "id",
+                    "title"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "durationMinutes": {
+                        "description": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0432 \u043c\u0438\u043d\u0443\u0442\u0430\u0445 \u2014 \u043f\u043e \u043d\u0435\u0439 \u0441\u0447\u0438\u0442\u0430\u044e\u0442\u0441\u044f \u0441\u043b\u043e\u0442\u044b",
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "price": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "oauth2": {
+                "type": "oauth2",
+                "flows": {
+                    "authorizationCode": {
+                        "authorizationUrl": "/cl/oauth/authorize",
+                        "tokenUrl": "/cl/api/oauth/token",
+                        "refreshUrl": "/cl/api/oauth/token",
+                        "scopes": {
+                            "company.read": "\u041a\u043e\u043c\u043f\u0430\u043d\u0438\u044f, \u0444\u0438\u043b\u0438\u0430\u043b\u044b, \u0443\u0441\u043b\u0443\u0433\u0438, \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a\u0438",
+                            "appointments.read": "\u0421\u0432\u043e\u0431\u043e\u0434\u043d\u043e\u0435 \u0432\u0440\u0435\u043c\u044f \u0434\u043b\u044f \u0437\u0430\u043f\u0438\u0441\u0438 \u0438 \u0441\u0432\u043e\u0438 \u0437\u0430\u043f\u0438\u0441\u0438",
+                            "appointments.write": "\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0438 \u043e\u0442\u043c\u0435\u043d\u0430 \u0441\u0432\u043e\u0438\u0445 \u0437\u0430\u043f\u0438\u0441\u0435\u0439"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "security": [
+        {
+            "oauth2": []
+        }
+    ],
+    "tags": [
+        {
+            "name": "Appointments"
+        },
+        {
+            "name": "Company"
+        },
+        {
+            "name": "Installation"
+        },
+        {
+            "name": "Booking"
+        },
+        {
+            "name": "OAuth"
+        }
+    ]
+}
